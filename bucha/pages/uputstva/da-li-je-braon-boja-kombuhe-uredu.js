@@ -1,5 +1,5 @@
 import LocalizedBlogPage from '@/components/content/LocalizedBlogPage';
-import { blogPages } from '@/lib/blog-pages';
+import { kombuchaBrownColor } from '@/lib/blog-pages/kombucha-brown-color';
 import { getMessages } from '@/lib/messages';
 
 export async function getStaticProps({ locale }) {
@@ -11,5 +11,5 @@ export async function getStaticProps({ locale }) {
 }
 
 export default function SmediKonciKombuhaBlog() {
-    return <LocalizedBlogPage page={blogPages.kombuchaBrownColor} />;
+    return <LocalizedBlogPage page={kombuchaBrownColor} />;
 }

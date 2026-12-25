@@ -1,5 +1,5 @@
 import LocalizedBlogPage from '@/components/content/LocalizedBlogPage';
-import { blogPages } from '@/lib/blog-pages';
+import { kombuchaAlcohol } from '@/lib/blog-pages/kombucha-alcohol';
 import { getMessages } from '@/lib/messages';
 
 export async function getStaticProps({ locale }) {
@@ -11,5 +11,5 @@ export async function getStaticProps({ locale }) {
 }
 
 export default function KombuchaAlcoholPage() {
-    return <LocalizedBlogPage page={blogPages.kombuchaAlcohol} />;
+    return <LocalizedBlogPage page={kombuchaAlcohol} />;
 }
