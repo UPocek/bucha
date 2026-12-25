@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 
-import { normalizeCartItem } from '@/lib/catalog';
+import { track } from '@/lib/analytics';
+import { isDiscontinued, normalizeCartItem } from '@/lib/catalog';
 
 const CartContext = createContext();
 
@@ -20,7 +21,7 @@ const getStoredCartItems = () => {
             return [];
         }
 
-        return parsedCart.map(normalizeCartItem);
+        return parsedCart.map(normalizeCartItem).filter((item) => !isDiscontinued(item.productId));
     } catch {
         return [];
     }
@@ -63,6 +64,11 @@ export const CartProvider = ({ children }) => {
     const addToCart = (newItem) => {
         const normalizedItem = normalizeCartItem(newItem);
 
+        track('product_added_to_cart', {
+            product: normalizedItem.productId,
+            quantity: normalizedItem.quantity,
+            price: normalizedItem.price,
+        });
         setChange(true);
         setCartItems((prevItems) => {
             const existingItem = prevItems.find((item) => item.productId === normalizedItem.productId);

@@ -28,7 +28,7 @@ npx next build     # check that a production build works
 npm run build      # same, and also rewrites the tracked public/sitemap.xml
 ```
 
-The website has no automated tests. `NEXT_PUBLIC_GA_ID` (in `.env.local`) is optional: Google Analytics only loads in production builds.
+The website has no automated tests. Settings live in `.env.local` and on Vercel, and all are optional: `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` turns on visitor statistics, `NEXT_PUBLIC_POSTHOG_HOST` changes their address (default: PostHog's EU servers), and `NEXT_PUBLIC_GA_ID` loads Google Analytics in production builds.
 
 Backend (run in `cloud/`):
 
@@ -61,6 +61,14 @@ Pages are thin wrappers that hand this content to a shared component such as `Lo
 
 **Delivery cost.** `lib/shipping.js` holds the courier price and the free delivery limit, used by the order and thank-you pages. A price of `0` means "not known": customers see "Standardna kurirska taksa" instead of an amount.
 
+**Visitor statistics.** `lib/analytics.js` is the only file that talks to PostHog. Without a token nothing loads and no cookie notice is shown. With one:
+
+- Nothing is loaded or sent until the visitor answers the notice (`components/analytics/CookieNotice.jsx`). Accepting allows cookies and recordings, declining leaves an anonymous count.
+- `/porucivanje` and `/hvala/[id]` show customers' details, so they are never recorded, and order numbers are removed from every address. Keep `ph-no-capture` on those pages, and add any new page with personal data to `PRIVATE_PAGES`.
+- Send events with `track()`, and never pass it anything a customer typed. The order path is `product_added_to_cart`, `checkout_opened`, `checkout_fields_missing`, `order_failed`, `order_placed`.
+- The privacy policy in `lib/legal-pages.js` describes all this. If what is collected changes, change it in all three languages.
+- Google Analytics does not wait for the notice, so do not turn it on next to PostHog.
+
 ### Adding an article
 
 The `new-article` skill does all of this, including a checker script. By hand:
@@ -78,10 +86,12 @@ Product data is duplicated between the website and the backend, and the IDs must
 - `lib/catalog.js`: ID, slug, route and price
 - `lib/product-content.js`: product page text, gallery and `variants`. Pack sizes such as `cottonCover3Pack` are separate catalog products listed as variants of the main one
 - `messages/*.js`: display name under `products.names`
-- `pages/proizvodi/<slug>.js`, and the listing pages `prodaja`, `kombuha` and `setovi` where relevant
+- `pages/proizvodi/<slug>.js`, and the listing pages `prodaja` and `setovi` where relevant
 - `public/images/products/<imageSlug>.webp`
 - `cloud/layers/utils.py`: `PRODUCTS`, used for order emails (needs a backend deploy)
 - The S3 bucket `static-resources-buchars`: `<image_slug>.webp`, the picture shown in order emails
+
+To stop selling a product, mark it `discontinued` in `lib/catalog.js`, take it out of the listings and `relatedItems`, and redirect its page in `next.config.js`. Keep its catalog entry, picture and backend entry: confirmation pages of old orders still use them. Ready-made drinks (`hibiscus`, `/kombuha`) were retired this way in December 2026.
 
 ### Media
 

@@ -32,7 +32,6 @@ export default function Home() {
             { name: t('videoCard.title'), pathname: '/uputstva/priprema-kombuhe' },
             { name: t('videoCard.secondButton'), pathname: '/uputstva/druga-fermentacija' },
             { name: t('starterCard.title'), pathname: '/prodaja' },
-            { name: t('drinksCard.title'), pathname: '/kombuha' },
         ],
     });
 
@@ -75,16 +74,6 @@ export default function Home() {
                             imgUrl={'/images/kombuha_set.png'}
                             imgAlt={t('images.starterSetAlt')}
                         />
-                        <Card
-                            title={t('drinksCard.title')}
-                            text={t('drinksCard.text')}
-                            buttons={[{ btnText: t('drinksCard.button'), btnUrl: '/kombuha' }]}
-                            bgColor={'#B04A59'}
-                            lightBgColor={'#B04A59'}
-                            order={1}
-                            imgUrl={'/images/kombuha2_2.jpg'}
-                            imgAlt={t('images.drinksAlt')}
-                        />
                         <GridCard
                             title={t('socialCard.title')}
                             text={t('socialCard.text')}
@@ -93,7 +82,7 @@ export default function Home() {
                             ]}
                             bgColor={'#F9A03F'}
                             lightBgColor={'#F3BC80'}
-                            order={2}
+                            order={1}
                             imgs={[
                                 { url: '/images/kombuha3_5.jpeg', alt: t('images.socialAlts.img1') },
                                 { url: '/images/kombuha3_2.jpeg', alt: t('images.socialAlts.img2') },

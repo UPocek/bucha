@@ -79,7 +79,7 @@ const productContent = {
             '/images/gallery/scoby4.jpg',
             '/images/gallery/scoby5.jpg',
         ],
-        relatedItems: ['cottonCover', 'thermometer', 'hibiscus'],
+        relatedItems: ['cottonCover', 'thermometer'],
         variants: [{ productId: 'scoby', price: 950 }],
     },
     hibiscus: {
@@ -197,7 +197,7 @@ const productContent = {
             '/images/products/3kom-pamucne-prekrivke-za-teglu.webp',
             '/images/products/5kom-pamucnih-prekrivki-za-teglu.webp',
         ],
-        relatedItems: ['scoby', 'thermometer', 'hibiscus'],
+        relatedItems: ['scoby', 'thermometer'],
         variants: [
             { productId: 'cottonCover', price: 250 },
             { productId: 'cottonCover3Pack', price: 600, procentageDiscount: 20 },
@@ -259,7 +259,7 @@ const productContent = {
             '/images/products/3kom-termometar-za-fermentaciju.webp',
             '/images/products/5kom-termometar-za-fermentaciju.webp',
         ],
-        relatedItems: ['scoby', 'cottonCover', 'hibiscus'],
+        relatedItems: ['scoby', 'cottonCover'],
         variants: [
             { productId: 'thermometer', price: 200 },
             { productId: 'thermometer3Pack', price: 500, procentageDiscount: 17 },
@@ -317,7 +317,7 @@ const productContent = {
             ],
         },
         gallery: ['/images/products/lakmus-papir-za-merenje-ph-fermentacije.webp'],
-        relatedItems: ['cottonCover', 'thermometer', 'hibiscus'],
+        relatedItems: ['cottonCover', 'thermometer'],
         variants: [{ productId: 'phStrips', price: 950 }],
     },
 };

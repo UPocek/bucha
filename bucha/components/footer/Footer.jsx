@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import LocaleSwitcher from '@/components/i18n/LocaleSwitcher';
+import { isAnalyticsEnabled, reopenCookieNotice } from '@/lib/analytics';
 
 const BUCHA_LOGO_WIDTH = 300;
 const BUCHA_LOGO_HEIGHT = 83.57;
@@ -43,7 +44,7 @@ export default function Footer() {
                                 <Link href="/setovi">{t('allSets')}</Link>
                             </li>
                             <li>
-                                <Link href="/kombuha">{t('allFlavors')}</Link>
+                                <Link href="/prodaja">{t('allProducts')}</Link>
                             </li>
                         </ul>
                     </div>
@@ -64,6 +65,16 @@ export default function Footer() {
                             <li>
                                 <Link href="/uslovi/nacin-isporuke">{t('shipping')}</Link>
                             </li>
+                            {isAnalyticsEnabled && (
+                                <li>
+                                    <button
+                                        type="button"
+                                        onClick={reopenCookieNotice}
+                                        className="cursor-pointer text-[14px] leading-5 text-white hover:underline">
+                                        {t('cookies')}
+                                    </button>
+                                </li>
+                            )}
                         </ul>
                     </div>
                     <div>

@@ -78,7 +78,7 @@ export const legalPages = {
                 seoTitle: 'Online prodaja kombuche - Politika privatnosti',
                 description:
                     'Informišite se o načinu na koji bucha.rs prikuplja, koristi i štiti vaše podatke prilikom online kupovine.',
-                lastUpdated: 'Poslednja izmena: 17.11.2024.',
+                lastUpdated: 'Poslednja izmena: 25.12.2026.',
                 blocks: [
                     { type: 'strong', text: '1. Opšte odredbe' },
                     {
@@ -125,7 +125,23 @@ export const legalPages = {
                         type: 'list',
                         items: ['Kurirske službe za isporuku proizvoda', 'Tehnička podrška i održavanje sajta'],
                     },
-                    { type: 'strong', text: '6. Vaša prava' },
+                    { type: 'strong', text: '6. Kolačići i statistika poseta' },
+                    {
+                        type: 'paragraph',
+                        text: 'Da bismo poboljšali sajt, pratimo kako ga posetioci koriste uz pomoć servisa PostHog, koji podatke čuva na serverima u Evropskoj uniji. Ništa ne beležimo dok ne odgovorite na obaveštenje o kolačićima.',
+                    },
+                    {
+                        type: 'list',
+                        items: [
+                            'Ako prihvatite: koristimo kolačiće i beležimo stranice koje otvorite, klikove, vrstu uređaja i približnu lokaciju, i snimamo kretanje po stranicama. Podaci koje upisujete su sakriveni, a stranice za poručivanje i potvrdu porudžbine se ne snimaju.',
+                            'Ako odbijete: posetu brojimo anonimno, bez kolačića i bez snimanja.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Ove podatke čuvamo najduže godinu dana. Odluku možete promeniti u svakom trenutku, klikom na „Kolačići” na dnu svake stranice.',
+                    },
+                    { type: 'strong', text: '7. Vaša prava' },
                     {
                         type: 'list',
                         items: [
@@ -136,7 +152,7 @@ export const legalPages = {
                             'Pravo na prigovor',
                         ],
                     },
-                    { type: 'strong', text: '7. Kontakt' },
+                    { type: 'strong', text: '8. Kontakt' },
                     {
                         type: 'paragraph',
                         text: 'Za sva pitanja u vezi sa zaštitom podataka možete nas kontaktirati na tamarailic11@gmail.com ili telefonom +381 63 427 280.',
@@ -148,7 +164,7 @@ export const legalPages = {
                 seoTitle: 'Online kombucha shop - Privacy policy',
                 description:
                     'Learn how bucha.rs collects, uses and protects your personal data when you place an order online.',
-                lastUpdated: 'Last updated: 17 Nov 2024',
+                lastUpdated: 'Last updated: 25 Dec 2026',
                 blocks: [
                     { type: 'strong', text: '1. General provisions' },
                     {
@@ -198,7 +214,23 @@ export const legalPages = {
                             'Technical partners that maintain the website',
                         ],
                     },
-                    { type: 'strong', text: '6. Your rights' },
+                    { type: 'strong', text: '6. Cookies and visitor statistics' },
+                    {
+                        type: 'paragraph',
+                        text: 'To improve the website, we look at how visitors use it with the help of PostHog, a service that stores the data on servers in the European Union. Nothing is recorded until you answer the cookie notice.',
+                    },
+                    {
+                        type: 'list',
+                        items: [
+                            'If you accept: we use cookies and record the pages you open, clicks, device type and approximate location, and we record how you move through the pages. Anything you type is hidden, and the checkout and order confirmation pages are not recorded.',
+                            'If you decline: we count your visit anonymously, without cookies and without recording.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'We keep this data for up to one year. You can change your answer at any time by clicking “Cookies” at the bottom of every page.',
+                    },
+                    { type: 'strong', text: '7. Your rights' },
                     {
                         type: 'list',
                         items: [
@@ -209,7 +241,7 @@ export const legalPages = {
                             'Right to object',
                         ],
                     },
-                    { type: 'strong', text: '7. Contact' },
+                    { type: 'strong', text: '8. Contact' },
                     {
                         type: 'paragraph',
                         text: 'For questions about data protection, contact us at tamarailic11@gmail.com or by phone at +381 63 427 280.',
@@ -221,7 +253,7 @@ export const legalPages = {
                 seoTitle: 'Онлайн-продажа комбучи - Политика конфиденциальности',
                 description:
                     'Узнайте, как bucha.rs собирает, использует и защищает ваши персональные данные при оформлении заказа онлайн.',
-                lastUpdated: 'Последнее обновление: 17.11.2024.',
+                lastUpdated: 'Последнее обновление: 25.12.2026.',
                 blocks: [
                     { type: 'strong', text: '1. Общие положения' },
                     {
@@ -268,7 +300,23 @@ export const legalPages = {
                         type: 'list',
                         items: ['Курьерские службы для доставки продукции', 'Технические партнеры по поддержке сайта'],
                     },
-                    { type: 'strong', text: '6. Ваши права' },
+                    { type: 'strong', text: '6. Файлы cookie и статистика посещений' },
+                    {
+                        type: 'paragraph',
+                        text: 'Чтобы улучшать сайт, мы смотрим, как им пользуются посетители, с помощью сервиса PostHog, который хранит данные на серверах в Европейском союзе. Мы ничего не записываем, пока вы не ответите на уведомление о файлах cookie.',
+                    },
+                    {
+                        type: 'list',
+                        items: [
+                            'Если вы согласитесь: мы используем файлы cookie и сохраняем открытые страницы, клики, тип устройства и примерное местоположение, а также записываем перемещения по страницам. То, что вы вводите, скрыто, а страницы оформления и подтверждения заказа не записываются.',
+                            'Если вы откажетесь: посещение учитывается анонимно, без cookie и без записи.',
+                        ],
+                    },
+                    {
+                        type: 'paragraph',
+                        text: 'Эти данные хранятся не дольше одного года. Изменить решение можно в любой момент: нажмите «Файлы cookie» внизу любой страницы.',
+                    },
+                    { type: 'strong', text: '7. Ваши права' },
                     {
                         type: 'list',
                         items: [
@@ -279,7 +327,7 @@ export const legalPages = {
                             'Право на возражение',
                         ],
                     },
-                    { type: 'strong', text: '7. Контакт' },
+                    { type: 'strong', text: '8. Контакт' },
                     {
                         type: 'paragraph',
                         text: 'По вопросам защиты данных свяжитесь с нами по адресу tamarailic11@gmail.com или по телефону +381 63 427 280.',

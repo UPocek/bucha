@@ -165,7 +165,7 @@ export const kombuchaStorage = {
                     {
                         type: 'paragraph',
                         content:
-                            'Ako želite kombuhu koja je već pažljivo pripremljena i jednostavna za čuvanje kod kuće, pogledajte našu ponudu ukusa i pakovanja.',
+                            'Ako želite da pravite svoju kombuhu kod kuće, u našoj prodavnici vas čekaju čajna gljiva i oprema.',
                     },
                     {
                         type: 'link',
@@ -334,7 +334,7 @@ export const kombuchaStorage = {
                     {
                         type: 'paragraph',
                         content:
-                            'If you want kombucha that is already carefully prepared and easy to store at home, browse our flavors and bottle options.',
+                            'If you want to brew your own kombucha at home, our shop has the SCOBY and the equipment.',
                     },
                     {
                         type: 'link',
@@ -503,7 +503,7 @@ export const kombuchaStorage = {
                     {
                         type: 'paragraph',
                         content:
-                            'Если хотите комбучу, которая уже аккуратно приготовлена и ее легко хранить дома, посмотрите наши вкусы и варианты упаковки.',
+                            'Если хотите готовить комбучу дома, в нашем магазине есть SCOBY и все необходимое.',
                     },
                     {
                         type: 'link',

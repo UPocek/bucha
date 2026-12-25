@@ -106,7 +106,7 @@ export default function ThankYou() {
             <NavWrapper />
             <main
                 role="main"
-                className="mx-auto my-24 grid max-w-300 grid-cols-2 gap-16 px-[5%] max-[1069px]:gap-8 max-[900px]:mt-28 max-[769px]:grid-cols-1">
+                className="ph-no-capture mx-auto my-24 grid max-w-300 grid-cols-2 gap-16 px-[5%] max-[1069px]:gap-8 max-[900px]:mt-28 max-[769px]:grid-cols-1">
                 {order ? (
                     <>
                         <div className="flex flex-col gap-1 [&_p]:text-[15px] [&_p]:leading-[1.6] [&_p]:font-light [&_p]:text-(--PrimaryHover)">

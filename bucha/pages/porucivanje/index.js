@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
 import SeoHead from '@/components/seo/SeoHead';
+import { track } from '@/lib/analytics';
 import { getProductImagePath, normalizeCartItem } from '@/lib/catalog';
 import { getShipping, getShippingLabel } from '@/lib/shipping';
 import { cn } from '@/lib/utils';
@@ -158,6 +159,18 @@ function CheckoutForm({ onOrderPlaced }) {
     const subtotal = localizedCartItems.reduce((total, item) => total + item.price * item.quantity, 0);
     const shipping = getShipping(subtotal);
 
+    // Only what is in the cart. Nothing the customer types may be added here.
+    const orderStatistics = {
+        products: orderProducts.map((item) => item.productId),
+        subtotal,
+    };
+
+    useEffect(() => {
+        track('checkout_opened', orderStatistics);
+        // Counted once per visit to the page, not on every change in the cart.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
     function updateField(name, value) {
         const updatedOrder = { ...order, [name]: value };
 
@@ -175,6 +188,7 @@ function CheckoutForm({ onOrderPlaced }) {
         setErrors(Object.fromEntries(invalidFields.map((name) => [name, t(`validation.${errorMessageKeys[name]}`)])));
 
         if (invalidFields.length > 0) {
+            track('checkout_fields_missing', { fields: invalidFields });
             document.getElementById(invalidFields[0])?.focus();
             return false;
         }
@@ -221,6 +235,7 @@ function CheckoutForm({ onOrderPlaced }) {
 
             data = await response.json();
         } catch (error) {
+            track('order_failed', orderStatistics);
             toast.error(t('messages.failure'));
             console.error(error);
             isSendingRef.current = false;
@@ -229,6 +244,7 @@ function CheckoutForm({ onOrderPlaced }) {
         }
 
         // The order exists from here on, so nothing below may report a failure or allow a second try.
+        track('order_placed', orderStatistics);
         onOrderPlaced();
         clearDraft();
         emptyCart();
@@ -345,7 +361,7 @@ export default function Checkout() {
             <NavWrapper />
             <main
                 role="main"
-                className="mx-auto mt-12 mb-24 grid min-h-screen max-w-267.25 grid-cols-2 content-start gap-16 px-[5%] max-[1069px]:gap-8 max-[900px]:mt-28 max-[769px]:grid-cols-1">
+                className="ph-no-capture mx-auto mt-12 mb-24 grid min-h-screen max-w-267.25 grid-cols-2 content-start gap-16 px-[5%] max-[1069px]:gap-8 max-[900px]:mt-28 max-[769px]:grid-cols-1">
                 {isCartLoaded && cartItemCount > 0 && (
                     <CheckoutForm
                         onOrderPlaced={() => {

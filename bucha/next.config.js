@@ -9,6 +9,17 @@ const nextConfig = {
         defaultLocale,
         localeDetection: false,
     },
+    // Drinks are no longer sold. Old links and search results lead to the closest page instead.
+    async redirects() {
+        return [
+            { source: '/kombuha', destination: '/prodaja', permanent: true },
+            {
+                source: '/proizvodi/kombuha-05l-hibiskus',
+                destination: '/uputstva/druga-fermentacija',
+                permanent: true,
+            },
+        ];
+    },
     turbopack: {
         root: path.join(__dirname),
     },

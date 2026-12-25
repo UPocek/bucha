@@ -14,6 +14,8 @@ const productCatalog = {
         routePath: '/proizvodi/kombuha-05l-hibiskus',
         fallbackName: 'Kombuha 0.5l - Hibiskus',
         price: 650,
+        // No longer sold. Kept so the confirmation page of an old order still shows its name and picture.
+        discontinued: true,
     },
     cottonCover: {
         id: 'cottonCover',
@@ -107,6 +109,10 @@ export function resolveProductId(value) {
     }
 
     return legacyNameToProductId[value] || null;
+}
+
+export function isDiscontinued(productId) {
+    return Boolean(getProduct(productId)?.discontinued);
 }
 
 export function normalizeCartItem(item) {

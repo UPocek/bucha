@@ -15,16 +15,15 @@ const SOCIAL_PROFILES = [
     'https://www.instagram.com/bucha.rs/',
 ];
 const BUSINESS_DESCRIPTIONS = {
-    sr: 'Online prodavnica kombuhe u Srbiji sa SCOBY kulturama, starter setovima, ukusima i vodičima za kućnu fermentaciju.',
-    en: 'Online kombucha store in Serbia with SCOBY cultures, starter kits, bottled flavors and home fermentation guides.',
-    ru: 'Онлайн-магазин комбучи в Сербии с культурами SCOBY, стартовыми наборами, вкусами и руководствами по домашней ферментации.',
+    sr: 'Online prodavnica kombuhe u Srbiji sa SCOBY kulturama, starter setovima i vodičima za kućnu fermentaciju.',
+    en: 'Online kombucha store in Serbia with SCOBY cultures, starter kits and home fermentation guides.',
+    ru: 'Онлайн-магазин комбучи в Сербии с культурами SCOBY, стартовыми наборами и руководствами по домашней ферментации.',
 };
 const OFFER_CATALOG = {
     sr: {
         name: 'Katalog kombuhe i opreme',
         items: [
             { name: 'Starter setovi za kombuhu', pathname: '/setovi' },
-            { name: 'Kombuha ukusi', pathname: '/kombuha' },
             { name: 'SCOBY kultura i oprema za fermentaciju', pathname: '/prodaja' },
         ],
     },
@@ -32,7 +31,6 @@ const OFFER_CATALOG = {
         name: 'Kombucha and brewing catalog',
         items: [
             { name: 'Kombucha starter sets', pathname: '/setovi' },
-            { name: 'Kombucha flavors', pathname: '/kombuha' },
             { name: 'SCOBY cultures and fermentation essentials', pathname: '/prodaja' },
         ],
     },
@@ -40,7 +38,6 @@ const OFFER_CATALOG = {
         name: 'Каталог комбучи и товаров для ферментации',
         items: [
             { name: 'Стартовые наборы для комбучи', pathname: '/setovi' },
-            { name: 'Вкусы комбучи', pathname: '/kombuha' },
             { name: 'Культуры SCOBY и товары для ферментации', pathname: '/prodaja' },
         ],
     },
@@ -130,7 +127,7 @@ export function getOrganizationStructuredData(locale = defaultLocale) {
         image: [
             logoUrl,
             getAbsoluteUrl('/images/kombuha_set.png', defaultLocale),
-            getAbsoluteUrl('/images/products/kombuha-05l-hibiskus.webp', defaultLocale),
+            getAbsoluteUrl('/images/products/kombuha-scoby-cajna-gljiva.webp', defaultLocale),
         ],
         email: CONTACT_EMAIL,
         telephone: CONTACT_PHONE,

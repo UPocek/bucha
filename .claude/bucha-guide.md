@@ -4,7 +4,7 @@ Shared by the `new-article` and `social-posts` skills. Follow it for any text bu
 
 ## Who is talking
 
-Tamara, Ivana and Uroš: "Tri studenta na misiji da ljudima u Srbiji donesu domaću kombuhu." They sell what people need to brew kombucha at home, plus one ready-made drink. Readers are mostly beginners who worry about doing it wrong, so the job of every text is to make home brewing feel doable.
+Tamara, Ivana and Uroš: "Tri studenta na misiji da ljudima u Srbiji donesu domaću kombuhu." They sell what people need to brew kombucha at home. Ready-made drinks are no longer sold (since December 2026), so write about flavors as something readers make themselves. Readers are mostly beginners who worry about doing it wrong, so the job of every text is to make home brewing feel doable.
 
 - "Mi" for bucha, polite "vi" for the reader. Use "ti" only in very short calls on graphics (the old QR sticker says "Skeniraj za uputstvo").
 - Warm, plain, a bit playful. The house joke is the SCOBY as an actor: "Scoby ili čajna gljiva je glavni glumac u kombuha predstavi." One such touch per text is enough.

@@ -25,12 +25,13 @@ export default {
     footer: {
         shop: 'Shop',
         allSets: 'All sets',
-        allFlavors: 'All flavors',
+        allProducts: 'All products',
         extraPages: 'Additional pages',
         about: 'About us',
         privacy: 'Privacy policy',
         consumerRights: 'Consumer rights',
         shipping: 'Shipping',
+        cookies: 'Cookies',
         guides: 'Guides',
         contact: 'Contact',
         language: 'Language:',
@@ -50,6 +51,13 @@ export default {
             everyoneCanMake: 'Can everyone make kombucha?',
             sideEffects: 'Kombucha side effects',
         },
+    },
+    cookieNotice: {
+        label: 'Cookies and visitor statistics',
+        text: 'We look at how visitors use the site so we can improve it. If you accept, we use cookies and record how you move through the pages, but not what you type. If you decline, we count your visit anonymously, without cookies or recording.',
+        policy: 'Privacy policy',
+        accept: 'Accept',
+        decline: 'Decline',
     },
     teamSection: {
         headingPrefix: 'Meet the team behind',
@@ -105,7 +113,6 @@ export default {
             heading: 'Kombucha SCOBY and home brewing shop',
             images: {
                 starterSetAlt: 'Kombucha starter set',
-                drinksAlt: 'Bottles of flavored kombucha',
                 socialAlts: {
                     img1: 'Kombucha social photo 1',
                     img2: 'Kombucha social photo 2',
@@ -124,11 +131,6 @@ export default {
                 text: 'Get everything you need to brew kombucha at home. Our offer includes SCOBY cultures, starter sets, recipes and practical fermentation guidance.',
                 button: 'View starter sets',
             },
-            drinksCard: {
-                title: 'Raise a glass with us 🤩',
-                text: 'Try our flavors and tell us which one becomes your favorite.',
-                button: 'Explore flavors',
-            },
             socialCard: {
                 title: 'Share your experience with us 🥳',
                 text: 'Tell us about your kombucha brewing and tasting experience. Your recipes, fermentation wins and lessons help grow the community and inspire new brewers.',
@@ -138,7 +140,7 @@ export default {
         shop: {
             title: 'Kombucha SCOBY Shop Serbia',
             description:
-                'Online shop for organic kombucha, SCOBY cultures and fermentation essentials. Fast shipping across Serbia.',
+                'Online shop for SCOBY cultures and everything you need to brew kombucha at home. Fast shipping across Serbia.',
             heading: 'Shop',
         },
         flavors: {
