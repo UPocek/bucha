@@ -28,10 +28,11 @@ export default function GridCard({ title, text, buttons, bgColor, lightBgColor, 
                     <div
                         className={`flex w-1/2 items-center justify-center max-[1069px]:w-auto max-[1069px]:px-[1.6rem] max-[1069px]:py-[3.2rem] ${screenWidth > 720 ? (order == 1 ? 'order-1' : 'order-2') : 'order-1'}`}
                         style={{ background: lightBgColor }}>
-                        <div className="m-6 grid grid-cols-[2fr_2fr] gap-x-6 gap-y-2">
+                        <div className="m-6 grid grid-cols-2 gap-x-6 gap-y-2">
                             {imgs.map((img) => (
                                 <div key={img['url']}>
                                     <Image
+                                        className="h-auto max-w-full"
                                         src={img['url']}
                                         width={
                                             screenWidth > 1400

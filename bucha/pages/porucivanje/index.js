@@ -1,10 +1,11 @@
 import Footer from '@/components/footer/Footer';
 import NavWrapper from '@/components/nav/Navbar';
 import { useCart } from '@/context/CartContext';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import Image from 'next/image';
 import SeoHead from '@/components/seo/SeoHead';
+import { track } from '@/lib/analytics';
 import { getProductImagePath, normalizeCartItem } from '@/lib/catalog';
 import { baseUrl, mainCurrency, shippingPrice, supportedCountries } from '../_app';
 import ActionButton from '@/components/buttons/ActionButton';
@@ -70,10 +71,29 @@ export default function Checkout() {
         }
     }, [cartItemCount, router]);
 
+    // Only what is in the cart. Nothing the customer types may be added here.
+    const orderStatistics = {
+        products: orderProducts.map((item) => item.productId),
+        subtotal,
+    };
+    const isOpeningCountedRef = useRef(false);
+
+    useEffect(() => {
+        if (cartItemCount > 0 && !isOpeningCountedRef.current) {
+            isOpeningCountedRef.current = true;
+            track('checkout_opened', orderStatistics);
+        }
+        // Counted once per visit to the page, not on every change in the cart.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [cartItemCount]);
+
     function createOrder() {
         if (!checkOrderFilledCorrectly()) {
             return;
         }
+
+        let isPlaced = false;
+
         fetch(`${baseUrl}/api/order`, {
             method: 'POST',
             headers: {
@@ -97,47 +117,57 @@ export default function Checkout() {
                     throw new Error('Request failed');
                 }
                 const data = await response.json();
+                isPlaced = true;
+                track('order_placed', orderStatistics);
                 toast.success(t('messages.success'));
                 await router.replace(`/hvala/${data.id}`);
                 emptyCart();
             })
             .catch((error) => {
+                if (!isPlaced) {
+                    track('order_failed', orderStatistics);
+                }
                 toast.error(t('messages.failure'));
                 console.error(error);
             });
     }
 
+    function reportInvalidField(field, message) {
+        track('checkout_fields_missing', { fields: [field] });
+        toast.error(t(`validation.${message}`));
+    }
+
     function checkOrderFilledCorrectly() {
         if (email.trim().length === 0 || !email.includes('@') || !email.includes('.')) {
-            toast.error(t('validation.invalidEmail'));
+            reportInvalidField('email', 'invalidEmail');
             return false;
         }
         if (phone.trim().length === 0 || phone.trim().length < 9) {
-            toast.error(t('validation.invalidPhone'));
+            reportInvalidField('phone', 'invalidPhone');
             return false;
         }
         if (name.trim().length === 0) {
-            toast.error(t('validation.invalidName'));
+            reportInvalidField('name', 'invalidName');
             return false;
         }
         if (surname.trim().length === 0) {
-            toast.error(t('validation.invalidSurname'));
+            reportInvalidField('surname', 'invalidSurname');
             return false;
         }
         if (address.trim().length === 0) {
-            toast.error(t('validation.invalidAddress'));
+            reportInvalidField('address', 'invalidAddress');
             return false;
         }
         if (city.trim().length === 0) {
-            toast.error(t('validation.invalidCity'));
+            reportInvalidField('city', 'invalidCity');
             return false;
         }
         if (postalCode.trim().length === 0) {
-            toast.error(t('validation.invalidPostalCode'));
+            reportInvalidField('postalCode', 'invalidPostalCode');
             return false;
         }
         if (country.trim().length === 0) {
-            toast.error(t('validation.invalidCountry'));
+            reportInvalidField('country', 'invalidCountry');
             return false;
         }
         if (cartItems.length === 0) {
@@ -153,7 +183,7 @@ export default function Checkout() {
             <NavWrapper />
             <main
                 role="main"
-                className="mx-auto mt-12 mb-24 grid max-w-267.25 grid-cols-2 gap-16 px-[5%] max-[1069px]:gap-8 max-[900px]:mt-28 max-[769px]:grid-cols-1">
+                className="ph-no-capture mx-auto mt-12 mb-24 grid max-w-267.25 grid-cols-2 gap-16 px-[5%] max-[1069px]:gap-8 max-[900px]:mt-28 max-[769px]:grid-cols-1">
                 <form>
                     <p style={{ marginTop: 0 }} className="mt-6 mb-1 text-[2rem] leading-[1.2] font-bold">
                         {t('contact')}

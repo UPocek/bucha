@@ -31,6 +31,7 @@ export default {
         privacy: 'Politika privatnosti',
         consumerRights: 'Prava potrošača',
         shipping: 'Način isporuke',
+        cookies: 'Kolačići',
         guides: 'Uputstva',
         contact: 'Kontakt',
         language: 'Jezik:',
@@ -50,6 +51,14 @@ export default {
             everyoneCanMake: 'Može li svako praviti kombuhu?',
             sideEffects: 'Nuspojave kombuhe',
         },
+    },
+    cookieNotice: {
+        label: 'Kolačići',
+        text: 'Koristimo kolačiće da bismo poboljšali sajt.',
+        more: 'Više o kolačićima',
+        accept: 'Prihvatam',
+        decline: 'Odbijam',
+        change: 'Promenite izbor',
     },
     teamSection: {
         headingPrefix: 'Hejj, ovo je tim iza',

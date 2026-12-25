@@ -78,7 +78,7 @@ export const legalPages = {
                 seoTitle: 'Online prodaja kombuche - Politika privatnosti',
                 description:
                     'Informišite se o načinu na koji bucha.rs prikuplja, koristi i štiti vaše podatke prilikom online kupovine.',
-                lastUpdated: 'Poslednja izmena: 17.11.2024.',
+                lastUpdated: 'Poslednja izmena: 25.12.2026.',
                 blocks: [
                     { type: 'strong', text: '1. Opšte odredbe' },
                     {
@@ -125,7 +125,13 @@ export const legalPages = {
                         type: 'list',
                         items: ['Kurirske službe za isporuku proizvoda', 'Tehnička podrška i održavanje sajta'],
                     },
-                    { type: 'strong', text: '6. Vaša prava' },
+                    { type: 'strong', text: '6. Kolačići i statistika poseta' },
+                    {
+                        type: 'paragraph',
+                        text: 'Da bismo poboljšali sajt, pratimo kako ga posetioci koriste uz pomoć servisa PostHog, koji podatke čuva na serverima u Evropskoj uniji. Šta beležimo i kako da promenite svoj izbor pročitajte na posebnoj stranici.',
+                    },
+                    { type: 'link', text: 'Kolačići', href: '/uslovi/kolacici' },
+                    { type: 'strong', text: '7. Vaša prava' },
                     {
                         type: 'list',
                         items: [
@@ -136,7 +142,7 @@ export const legalPages = {
                             'Pravo na prigovor',
                         ],
                     },
-                    { type: 'strong', text: '7. Kontakt' },
+                    { type: 'strong', text: '8. Kontakt' },
                     {
                         type: 'paragraph',
                         text: 'Za sva pitanja u vezi sa zaštitom podataka možete nas kontaktirati na tamarailic11@gmail.com ili telefonom +381 63 427 280.',
@@ -148,7 +154,7 @@ export const legalPages = {
                 seoTitle: 'Online kombucha shop - Privacy policy',
                 description:
                     'Learn how bucha.rs collects, uses and protects your personal data when you place an order online.',
-                lastUpdated: 'Last updated: 17 Nov 2024',
+                lastUpdated: 'Last updated: 25 Dec 2026',
                 blocks: [
                     { type: 'strong', text: '1. General provisions' },
                     {
@@ -198,7 +204,13 @@ export const legalPages = {
                             'Technical partners that maintain the website',
                         ],
                     },
-                    { type: 'strong', text: '6. Your rights' },
+                    { type: 'strong', text: '6. Cookies and visitor statistics' },
+                    {
+                        type: 'paragraph',
+                        text: 'To improve the website, we look at how visitors use it with the help of PostHog, a service that stores the data on servers in the European Union. A separate page explains what we record and how to change your choice.',
+                    },
+                    { type: 'link', text: 'Cookies', href: '/uslovi/kolacici' },
+                    { type: 'strong', text: '7. Your rights' },
                     {
                         type: 'list',
                         items: [
@@ -209,7 +221,7 @@ export const legalPages = {
                             'Right to object',
                         ],
                     },
-                    { type: 'strong', text: '7. Contact' },
+                    { type: 'strong', text: '8. Contact' },
                     {
                         type: 'paragraph',
                         text: 'For questions about data protection, contact us at tamarailic11@gmail.com or by phone at +381 63 427 280.',
@@ -221,7 +233,7 @@ export const legalPages = {
                 seoTitle: 'Онлайн-продажа комбучи - Политика конфиденциальности',
                 description:
                     'Узнайте, как bucha.rs собирает, использует и защищает ваши персональные данные при оформлении заказа онлайн.',
-                lastUpdated: 'Последнее обновление: 17.11.2024.',
+                lastUpdated: 'Последнее обновление: 25.12.2026.',
                 blocks: [
                     { type: 'strong', text: '1. Общие положения' },
                     {
@@ -268,7 +280,13 @@ export const legalPages = {
                         type: 'list',
                         items: ['Курьерские службы для доставки продукции', 'Технические партнеры по поддержке сайта'],
                     },
-                    { type: 'strong', text: '6. Ваши права' },
+                    { type: 'strong', text: '6. Файлы cookie и статистика посещений' },
+                    {
+                        type: 'paragraph',
+                        text: 'Чтобы улучшать сайт, мы смотрим, как им пользуются посетители, с помощью сервиса PostHog, который хранит данные на серверах в Европейском союзе. Что мы записываем и как изменить свой выбор, описано на отдельной странице.',
+                    },
+                    { type: 'link', text: 'Файлы cookie', href: '/uslovi/kolacici' },
+                    { type: 'strong', text: '7. Ваши права' },
                     {
                         type: 'list',
                         items: [
@@ -279,10 +297,171 @@ export const legalPages = {
                             'Право на возражение',
                         ],
                     },
-                    { type: 'strong', text: '7. Контакт' },
+                    { type: 'strong', text: '8. Контакт' },
                     {
                         type: 'paragraph',
                         text: 'По вопросам защиты данных свяжитесь с нами по адресу tamarailic11@gmail.com или по телефону +381 63 427 280.',
+                    },
+                ],
+            },
+        },
+    },
+    cookies: {
+        pathname: '/uslovi/kolacici',
+        locales: {
+            sr: {
+                title: 'Kolačići',
+                seoTitle: 'Kolačići - bucha.rs',
+                description:
+                    'Koje kolačiće koristi bucha.rs, šta beležimo o posetama sajtu i kako da promenite svoj izbor.',
+                lastUpdated: 'Poslednja izmena: 25.12.2026.',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Kolačići su mali fajlovi koje sajt čuva u vašem pregledaču. Pomažu nam da vidimo šta je na sajtu jasno, a šta nije, kako bismo ga poboljšali.',
+                    },
+                    { type: 'strong', text: 'Ako prihvatite' },
+                    {
+                        type: 'paragraph',
+                        text: 'Koristimo kolačiće servisa PostHog i beležimo:',
+                    },
+                    {
+                        type: 'list',
+                        items: [
+                            'stranice koje otvorite i na šta kliknete',
+                            'šta dodate u korpu i da li je porudžbina uspela',
+                            'vrstu uređaja i približnu lokaciju',
+                            'snimak kretanja po stranicama',
+                        ],
+                    },
+                    { type: 'strong', text: 'Ako odbijete' },
+                    {
+                        type: 'paragraph',
+                        text: 'Posetu beležimo anonimno, bez kolačića i bez snimanja. Sajt i poručivanje rade isto.',
+                    },
+                    { type: 'strong', text: 'Šta ne snimamo' },
+                    {
+                        type: 'paragraph',
+                        text: 'Podaci koje upisujete su sakriveni. Stranice za poručivanje i potvrdu porudžbine se ne snimaju, pa vaše ime, adresa i telefon nisu deo ove statistike.',
+                    },
+                    { type: 'strong', text: 'Šta sajtu treba da bi radio' },
+                    {
+                        type: 'paragraph',
+                        text: 'Sadržaj korpe i vaš izbor o kolačićima čuvaju se samo u vašem pregledaču.',
+                    },
+                    { type: 'strong', text: 'Koliko dugo čuvamo podatke' },
+                    {
+                        type: 'paragraph',
+                        text: 'Podaci su na serverima u Evropskoj uniji i čuvamo ih najduže godinu dana.',
+                    },
+                    { type: 'strong', text: 'Vaš izbor' },
+                    {
+                        type: 'paragraph',
+                        text: 'Izbor možete promeniti kad god želite, dugmetom ispod.',
+                    },
+                ],
+            },
+            en: {
+                title: 'Cookies',
+                seoTitle: 'Cookies - bucha.rs',
+                description:
+                    'Which cookies bucha.rs uses, what we record about visits to the website and how to change your choice.',
+                lastUpdated: 'Last updated: 25 Dec 2026',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Cookies are small files that a website keeps in your browser. They help us see what is clear on the website and what is not, so we can improve it.',
+                    },
+                    { type: 'strong', text: 'If you accept' },
+                    {
+                        type: 'paragraph',
+                        text: 'We use cookies from a service called PostHog and record:',
+                    },
+                    {
+                        type: 'list',
+                        items: [
+                            'the pages you open and what you click',
+                            'what you add to the cart and whether the order went through',
+                            'your device type and approximate location',
+                            'a recording of how you move through the pages',
+                        ],
+                    },
+                    { type: 'strong', text: 'If you decline' },
+                    {
+                        type: 'paragraph',
+                        text: 'We measure your visit anonymously, without cookies and without a recording. The website and ordering work the same.',
+                    },
+                    { type: 'strong', text: 'What we do not record' },
+                    {
+                        type: 'paragraph',
+                        text: 'Anything you type is hidden. The checkout and order confirmation pages are not recorded, so your name, address and phone number are not part of these statistics.',
+                    },
+                    { type: 'strong', text: 'What the website needs to work' },
+                    {
+                        type: 'paragraph',
+                        text: 'The contents of your cart and your cookie choice are kept only in your browser.',
+                    },
+                    { type: 'strong', text: 'How long we keep the data' },
+                    {
+                        type: 'paragraph',
+                        text: 'The data is on servers in the European Union, and we keep it for up to one year.',
+                    },
+                    { type: 'strong', text: 'Your choice' },
+                    {
+                        type: 'paragraph',
+                        text: 'You can change your choice at any time with the button below.',
+                    },
+                ],
+            },
+            ru: {
+                title: 'Файлы cookie',
+                seoTitle: 'Файлы cookie - bucha.rs',
+                description:
+                    'Какие файлы cookie использует bucha.rs, что мы записываем о посещениях сайта и как изменить свой выбор.',
+                lastUpdated: 'Последнее обновление: 25.12.2026.',
+                blocks: [
+                    {
+                        type: 'paragraph',
+                        text: 'Файлы cookie — это небольшие файлы, которые сайт хранит в вашем браузере. Они помогают нам увидеть, что на сайте понятно, а что нет, и сделать его лучше.',
+                    },
+                    { type: 'strong', text: 'Если вы согласитесь' },
+                    {
+                        type: 'paragraph',
+                        text: 'Мы используем файлы cookie сервиса PostHog и записываем:',
+                    },
+                    {
+                        type: 'list',
+                        items: [
+                            'какие страницы вы открываете и на что нажимаете',
+                            'что вы добавляете в корзину и удалось ли оформить заказ',
+                            'тип устройства и примерное местоположение',
+                            'запись перемещений по страницам',
+                        ],
+                    },
+                    { type: 'strong', text: 'Если вы откажетесь' },
+                    {
+                        type: 'paragraph',
+                        text: 'Посещение учитывается анонимно, без cookie и без записи. Сайт и оформление заказа работают так же.',
+                    },
+                    { type: 'strong', text: 'Что мы не записываем' },
+                    {
+                        type: 'paragraph',
+                        text: 'То, что вы вводите, скрыто. Страницы оформления и подтверждения заказа не записываются, поэтому ваше имя, адрес и телефон не попадают в эту статистику.',
+                    },
+                    { type: 'strong', text: 'Что нужно сайту для работы' },
+                    {
+                        type: 'paragraph',
+                        text: 'Содержимое корзины и ваш выбор о файлах cookie хранятся только в вашем браузере.',
+                    },
+                    { type: 'strong', text: 'Как долго мы храним данные' },
+                    {
+                        type: 'paragraph',
+                        text: 'Данные находятся на серверах в Европейском союзе и хранятся не дольше одного года.',
+                    },
+                    { type: 'strong', text: 'Ваш выбор' },
+                    {
+                        type: 'paragraph',
+                        text: 'Изменить выбор можно в любой момент кнопкой ниже.',
                     },
                 ],
             },

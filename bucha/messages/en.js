@@ -31,6 +31,7 @@ export default {
         privacy: 'Privacy policy',
         consumerRights: 'Consumer rights',
         shipping: 'Shipping',
+        cookies: 'Cookies',
         guides: 'Guides',
         contact: 'Contact',
         language: 'Language:',
@@ -50,6 +51,14 @@ export default {
             everyoneCanMake: 'Can everyone make kombucha?',
             sideEffects: 'Kombucha side effects',
         },
+    },
+    cookieNotice: {
+        label: 'Cookies',
+        text: 'We use cookies to improve the website.',
+        more: 'More about cookies',
+        accept: 'Accept',
+        decline: 'Decline',
+        change: 'Change your choice',
     },
     teamSection: {
         headingPrefix: 'Meet the team behind',

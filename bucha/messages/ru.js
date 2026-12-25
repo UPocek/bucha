@@ -31,6 +31,7 @@ export default {
         privacy: 'Политика конфиденциальности',
         consumerRights: 'Права потребителей',
         shipping: 'Доставка',
+        cookies: 'Файлы cookie',
         guides: 'Гайды',
         contact: 'Контакты',
         language: 'Язык:',
@@ -50,6 +51,14 @@ export default {
             everyoneCanMake: 'Может ли каждый делать комбучу?',
             sideEffects: 'Побочные эффекты комбучи',
         },
+    },
+    cookieNotice: {
+        label: 'Файлы cookie',
+        text: 'Мы используем файлы cookie, чтобы улучшать сайт.',
+        more: 'Подробнее о файлах cookie',
+        accept: 'Принять',
+        decline: 'Отклонить',
+        change: 'Изменить выбор',
     },
     teamSection: {
         headingPrefix: 'Команда, которая стоит за',

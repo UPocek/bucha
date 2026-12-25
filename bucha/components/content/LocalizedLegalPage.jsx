@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 import Footer from '@/components/footer/Footer';
@@ -25,12 +26,20 @@ function renderLegalBlock(block, key) {
                     ))}
                 </ul>
             );
+        case 'link':
+            return (
+                <p key={key}>
+                    <Link href={block.href} className="underline">
+                        {block.text}
+                    </Link>
+                </p>
+            );
         default:
             return null;
     }
 }
 
-export default function LocalizedLegalPage({ page }) {
+export default function LocalizedLegalPage({ page, children }) {
     const router = useRouter();
     const locale = router.locale || defaultLocale;
     const content = page.locales[locale] || page.locales[defaultLocale];
@@ -48,6 +57,7 @@ export default function LocalizedLegalPage({ page }) {
                 <hr />
                 <p className="m-0 mb-8">{content.lastUpdated}</p>
                 {content.blocks.map((block, index) => renderLegalBlock(block, `${page.pathname}-${index}`))}
+                {children}
             </article>
             <Footer />
         </>

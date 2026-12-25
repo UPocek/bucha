@@ -1,4 +1,5 @@
 import Analytics from '@/components/analytics/Analytics';
+import VisitorStatistics from '@/components/analytics/VisitorStatistics';
 import { CartProvider } from '@/context/CartContext';
 import { getMessages } from '@/lib/messages';
 import { defaultLocale, timeZone } from '@/lib/i18n';
@@ -30,6 +31,7 @@ export default function App({ Component, pageProps }) {
                     <Toaster richColors />
                     <Analytics />
                     <Component {...pageProps} />
+                    <VisitorStatistics />
                 </CartProvider>
             </NextIntlClientProvider>
         </div>
