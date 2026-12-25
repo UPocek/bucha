@@ -22,6 +22,9 @@ function getShortDescriptionText(description) {
     if (typeof description === 'string') {
         return description;
     }
+    if (description.dispatch) {
+        return `${description.dispatch}${description.textAfter || ''}`;
+    }
 
     return `${description.textBefore}${description.linkText}${description.textAfter}`;
 }

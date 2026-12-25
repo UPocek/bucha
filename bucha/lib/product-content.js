@@ -18,7 +18,9 @@ const productContent = {
                     href: kombuchaBenefitsGuidePath,
                     textAfter: '.',
                 },
-                'Vašu porudžbinu šaljemo istog ili narednog dana.',
+                {
+                    dispatch: 'Vašu porudžbinu šaljemo istog ili narednog dana.',
+                },
                 'Nadamo se da ćete uživati u svom kombuha napitku! Ako imate bilo kakva pitanja, slobodno nam pišite putem SMS-a, Viber-a ili WhatsApp-a na 063/427-280.',
             ],
             longDescription: [
@@ -40,7 +42,9 @@ const productContent = {
                     href: kombuchaBenefitsGuidePath,
                     textAfter: '.',
                 },
-                'Orders are shipped the same day or the next business day across Serbia.',
+                {
+                    dispatch: 'Orders are shipped the same day or the next business day across Serbia.',
+                },
                 'If you have any questions, contact us by SMS, Viber or WhatsApp at +381 63 427 280.',
             ],
             longDescription: [
@@ -63,7 +67,9 @@ const productContent = {
                     href: kombuchaBenefitsGuidePath,
                     textAfter: '.',
                 },
-                'Заказы отправляем в тот же или на следующий рабочий день по всей Сербии.',
+                {
+                    dispatch: 'Заказы отправляем в тот же или на следующий рабочий день по всей Сербии.',
+                },
                 'Если у вас есть вопросы, напишите нам по SMS, Viber или WhatsApp: +381 63 427 280.',
             ],
             longDescription: [
@@ -73,9 +79,8 @@ const productContent = {
             ],
         },
         gallery: [
-            '/images/products/kombuha-scoby-cajna-gljiva.webp',
-            '/images/gallery/scoby2.jpg',
-            '/images/gallery/scoby3.jpg',
+            '/images/products/kombuha-scoby-i-starter-tecnost.webp',
+            '/images/gallery/scoby-u-kesici.webp',
             '/images/gallery/scoby4.jpg',
             '/images/gallery/scoby5.jpg',
         ],
@@ -91,7 +96,9 @@ const productContent = {
                 'kombuha, kombucha, kombuha cena, koliko kosta kombuha, kombuha caj prodaja, sok bez secera, lepa kombuha, domaca kombuha',
             shortDescription: [
                 'Kombuha sa ukusom hibiskusa.',
-                'Vašu porudžbinu šaljemo istog ili narednog dana.',
+                {
+                    dispatch: 'Vašu porudžbinu šaljemo istog ili narednog dana.',
+                },
                 'Nadamo se da ćete uživati u svom kombuha napitku! Ako imate bilo kakva pitanja, slobodno nam pišite putem SMS-a, Viber-a ili WhatsApp-a na 063/427-280.',
             ],
             longDescription: [
@@ -107,7 +114,9 @@ const productContent = {
             shortDescription: [
                 'A lightly sparkling kombucha with hibiscus and a refreshing fruity profile.',
                 'A good daily refreshment and a healthier alternative to conventional soft drinks.',
-                'Orders are shipped the same day or the next business day.',
+                {
+                    dispatch: 'Orders are shipped the same day or the next business day.',
+                },
             ],
             longDescription: [
                 'Hibiscus kombucha is a non-alcoholic fermented drink made from tea and hibiscus flowers.',
@@ -123,7 +132,9 @@ const productContent = {
             shortDescription: [
                 'Слегка газированная комбуча с гибискусом и освежающим фруктовым профилем.',
                 'Подходит для ежедневного освежения и как более здоровая альтернатива сладким напиткам.',
-                'Заказы отправляем в тот же или на следующий рабочий день.',
+                {
+                    dispatch: 'Заказы отправляем в тот же или на следующий рабочий день.',
+                },
             ],
             longDescription: [
                 'Комбуча с гибискусом - это безалкогольный ферментированный напиток на основе чая и цветов гибискуса.',
@@ -150,7 +161,11 @@ const productContent = {
             shortDescription: [
                 'Pamučna prekrivka za teglu je neophodan deo opreme za fermentaciju kombuhe kod kuće.',
                 'Pamučna prekrivka omogućava da vaša kombuha diše, a da pritom ne dozvoljava prašini i insektima da uđu u teglu.',
-                'Vašu porudžbinu šaljemo istog ili narednog dana. Ako imate bilo kakva pitanja, slobodno nam pišite putem SMS-a, Viber-a ili WhatsApp-a na 063/427-280.',
+                {
+                    dispatch: 'Vašu porudžbinu šaljemo istog ili narednog dana.',
+                    textAfter:
+                        ' Ako imate bilo kakva pitanja, slobodno nam pišite putem SMS-a, Viber-a ili WhatsApp-a na 063/427-280.',
+                },
             ],
             longDescription: [
                 'Višekratni 100% pamučni poklopac za teglu tokom fermentacije.',
@@ -166,7 +181,9 @@ const productContent = {
             shortDescription: [
                 'A practical piece of equipment for safer kombucha fermentation at home.',
                 'It allows airflow while keeping dust and insects away from the jar.',
-                'Orders are shipped the same day or the next business day.',
+                {
+                    dispatch: 'Orders are shipped the same day or the next business day.',
+                },
             ],
             longDescription: [
                 'This reusable 100% cotton cover fits jars with a diameter between 7.6 cm and 10.1 cm.',
@@ -183,7 +200,9 @@ const productContent = {
             shortDescription: [
                 'Практичный аксессуар для более безопасной ферментации комбучи дома.',
                 'Позволяет напитку дышать и одновременно защищает банку от пыли и насекомых.',
-                'Заказы отправляем в тот же или на следующий рабочий день.',
+                {
+                    dispatch: 'Заказы отправляем в тот же или на следующий рабочий день.',
+                },
             ],
             longDescription: [
                 'Многоразовая 100% хлопковая крышка подходит для банок диаметром от 7.6 см до 10.1 см.',
@@ -213,7 +232,11 @@ const productContent = {
                 'samolepljivi termometar, termometar za fermentaciju, termometar za teglu, termometar za kombuhu, termometar traka',
             shortDescription: [
                 'Ovaj samolepljivi termometar sadrži tečne kristale i pomaže da osigurate da vaša fermentacija ostane između 22 i 28 stepeni.',
-                'Vašu porudžbinu šaljemo istog ili narednog dana. Ako imate bilo kakva pitanja, slobodno nam pišite putem SMS-a, Viber-a ili WhatsApp-a na 063/427-280.',
+                {
+                    dispatch: 'Vašu porudžbinu šaljemo istog ili narednog dana.',
+                    textAfter:
+                        ' Ako imate bilo kakva pitanja, slobodno nam pišite putem SMS-a, Viber-a ili WhatsApp-a na 063/427-280.',
+                },
             ],
             longDescription: [
                 'Termometar se lepi za stranu tegle i prikazuje temperaturu fermentacije.',
@@ -229,7 +252,9 @@ const productContent = {
             shortDescription: [
                 'A self-adhesive thermometer that attaches to the side of your vessel and shows fermentation temperature with one-degree accuracy.',
                 'It helps you keep the brew inside the recommended temperature range.',
-                'Orders are shipped the same day or the next business day.',
+                {
+                    dispatch: 'Orders are shipped the same day or the next business day.',
+                },
             ],
             longDescription: [
                 'The thermometer uses liquid crystals for a fast and clear reading on the outside of the vessel.',
@@ -245,7 +270,9 @@ const productContent = {
             shortDescription: [
                 'Самоклеящийся термометр крепится на емкость и показывает температуру ферментации с точностью до одного градуса.',
                 'Помогает держать напиток в рекомендуемом температурном диапазоне.',
-                'Заказы отправляем в тот же или на следующий рабочий день.',
+                {
+                    dispatch: 'Заказы отправляем в тот же или на следующий рабочий день.',
+                },
             ],
             longDescription: [
                 'Термометр использует жидкие кристаллы для быстрого и понятного считывания температуры снаружи емкости.',
@@ -276,7 +303,9 @@ const productContent = {
             shortDescription: [
                 'Uz kupovinu dobijate lakmus papir za merenje pH vrednosti tokom fermentacije kombuhe.',
                 'Lakmus papir je jednostavan za upotrebu i pomaže vam da brzo proverite kiselost fermentacije.',
-                'Vašu porudžbinu šaljemo istog ili narednog dana.',
+                {
+                    dispatch: 'Vašu porudžbinu šaljemo istog ili narednog dana.',
+                },
                 'Nadamo se da će vam ovaj alat biti koristan u pripremi kombuhe! Ako imate bilo kakva pitanja, slobodno nam pišite putem SMS-a, Viber-a ili WhatsApp-a na 063/427-280.',
             ],
             longDescription: [
@@ -292,7 +321,9 @@ const productContent = {
             shortDescription: [
                 'pH strips help you quickly check the acidity of your fermentation at home.',
                 'Useful when you want extra control over the safety and stability of a batch.',
-                'Orders are shipped the same day or the next business day.',
+                {
+                    dispatch: 'Orders are shipped the same day or the next business day.',
+                },
             ],
             longDescription: [
                 'These pH strips are a simple tool for checking acidity during kombucha fermentation.',
@@ -308,7 +339,9 @@ const productContent = {
             shortDescription: [
                 'Лакмусовые полоски помогают быстро проверить кислотность ферментации дома.',
                 'Полезны, когда нужен дополнительный контроль безопасности и стабильности партии.',
-                'Заказы отправляем в тот же или на следующий рабочий день.',
+                {
+                    dispatch: 'Заказы отправляем в тот же или на следующий рабочий день.',
+                },
             ],
             longDescription: [
                 'Эти pH-полоски - простой инструмент для контроля кислотности во время ферментации комбучи.',

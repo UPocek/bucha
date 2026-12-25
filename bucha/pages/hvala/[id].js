@@ -9,6 +9,7 @@ import { getCountryFromCode } from '@/helper/helper';
 import Image from 'next/image';
 import { getProductImagePath, normalizeCartItem } from '@/lib/catalog';
 import { getShipping, getShippingLabel } from '@/lib/shipping';
+import { getDispatchDate } from '@/lib/shipping-pause';
 import { useTranslations } from 'next-intl';
 import { getMessages } from '@/lib/messages';
 
@@ -64,10 +65,11 @@ export default function ThankYou() {
             return null;
         }
 
-        const fromDate = new Date(orderCreatedDate);
+        const dispatchDate = getDispatchDate(orderCreatedDate);
+        const fromDate = new Date(dispatchDate);
         fromDate.setDate(fromDate.getDate() + 2);
 
-        const toDate = new Date(orderCreatedDate);
+        const toDate = new Date(dispatchDate);
         toDate.setDate(toDate.getDate() + 7);
 
         return {

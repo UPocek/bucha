@@ -52,6 +52,10 @@ export default {
             sideEffects: 'Kombucha side effects',
         },
     },
+    shippingPause: {
+        notice: 'We start sending orders again on 4 January. You can still order before then.',
+        order: 'We will send your order from 4 January.',
+    },
     cookieNotice: {
         label: 'Cookies',
         text: 'We use cookies to improve the website.',

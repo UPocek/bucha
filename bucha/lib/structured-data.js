@@ -127,7 +127,7 @@ export function getOrganizationStructuredData(locale = defaultLocale) {
         image: [
             logoUrl,
             getAbsoluteUrl('/images/kombuha_set.png', defaultLocale),
-            getAbsoluteUrl('/images/products/kombuha-scoby-cajna-gljiva.webp', defaultLocale),
+            getAbsoluteUrl('/images/products/kombuha-scoby-i-starter-tecnost.webp', defaultLocale),
         ],
         email: CONTACT_EMAIL,
         telephone: CONTACT_PHONE,

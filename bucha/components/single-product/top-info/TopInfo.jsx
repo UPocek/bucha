@@ -4,12 +4,21 @@ import { useTranslations } from 'next-intl';
 import { useCart } from '@/context/CartContext';
 import ActionButton from '@/components/buttons/ActionButton';
 import QuantityPicker from '@/components/buttons/QuantityPicker';
+import { useIsShippingPaused } from '@/lib/shipping-pause';
 import { mainCurrency } from '@/pages/_app';
 import Variant from '../variant/Variant';
 
-function renderShortDescription(description) {
+function renderShortDescription(description, pausedDispatch) {
     if (typeof description === 'string') {
         return description;
+    }
+    if (description.dispatch) {
+        return (
+            <>
+                {pausedDispatch ? <strong>{pausedDispatch}</strong> : description.dispatch}
+                {description.textAfter}
+            </>
+        );
     }
 
     return (
@@ -29,6 +38,8 @@ export default function TopInfo({ selectedVariant, setSelectedVariant, shortDesc
     const { addToCart } = useCart();
     const t = useTranslations('products');
     const a11y = useTranslations('accessibility');
+    const pauseT = useTranslations('shippingPause');
+    const pausedDispatch = useIsShippingPaused() ? pauseT('order') : null;
 
     const [quantity, setQuantity] = useState(1);
 
@@ -46,13 +57,13 @@ export default function TopInfo({ selectedVariant, setSelectedVariant, shortDesc
             {shortDescription.map((description, index) =>
                 index == 0 ? (
                     <h2 className="m-0 mb-[1em] text-[18px] leading-[1.67] wrap-break-word" key={index}>
-                        {renderShortDescription(description)}
+                        {renderShortDescription(description, pausedDispatch)}
                     </h2>
                 ) : (
                     <p
                         className="m-0 mb-[1em] text-[18px] leading-[1.67] wrap-break-word max-[769px]:text-[16px]"
                         key={index}>
-                        {renderShortDescription(description)}
+                        {renderShortDescription(description, pausedDispatch)}
                     </p>
                 ),
             )}

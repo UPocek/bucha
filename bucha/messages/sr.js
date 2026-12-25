@@ -52,6 +52,10 @@ export default {
             sideEffects: 'Nuspojave kombuhe',
         },
     },
+    shippingPause: {
+        notice: 'Pakete ponovo šaljemo od 4. januara. Poručiti možete i pre toga.',
+        order: 'Vašu porudžbinu šaljemo od 4. januara.',
+    },
     cookieNotice: {
         label: 'Kolačići',
         text: 'Koristimo kolačiće da bismo poboljšali sajt.',

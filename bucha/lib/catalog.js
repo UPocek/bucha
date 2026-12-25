@@ -2,7 +2,7 @@ const productCatalog = {
     scoby: {
         id: 'scoby',
         slug: 'kombuha-scoby-cajna-gljiva',
-        imageSlug: 'kombuha-scoby-cajna-gljiva',
+        imageSlug: 'kombuha-scoby-i-starter-tecnost',
         routePath: '/proizvodi/kombuha-scoby-cajna-gljiva',
         fallbackName: 'Kombuha SCOBY čajna gljiva',
         price: 950,

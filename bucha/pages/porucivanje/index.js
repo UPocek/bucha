@@ -8,6 +8,7 @@ import SeoHead from '@/components/seo/SeoHead';
 import { track } from '@/lib/analytics';
 import { getProductImagePath, normalizeCartItem } from '@/lib/catalog';
 import { getShipping, getShippingLabel } from '@/lib/shipping';
+import { useIsShippingPaused } from '@/lib/shipping-pause';
 import { cn } from '@/lib/utils';
 import { baseUrl, mainCurrency, supportedCountries } from '../_app';
 import ActionButton from '@/components/buttons/ActionButton';
@@ -128,6 +129,8 @@ function CheckoutForm({ onOrderPlaced }) {
     const { cartItems, emptyCart } = useCart();
     const locale = router.locale || 'sr';
     const t = useTranslations('checkout');
+    const pauseT = useTranslations('shippingPause');
+    const isShippingPaused = useIsShippingPaused();
     const productTranslations = useTranslations('products.names');
     const commonTranslations = useTranslations('common.localeSwitcher');
 
@@ -329,6 +332,7 @@ function CheckoutForm({ onOrderPlaced }) {
                         <p className="text-[20px] font-bold">{t('summary.total')}</p>
                         <p className="text-[20px] font-bold">{`${subtotal + shipping.price} ${mainCurrency}`}</p>
                     </div>
+                    {isShippingPaused && <p className="text-[16px] font-semibold">{pauseT('order')}</p>}
                 </div>
                 <div className="py-8 [&>button]:w-full [&>button]:bg-(--MainAccentColor) [&>button]:text-[20px] [&>button]:font-extrabold [&>button:hover]:bg-(--MainAccentColorHover)">
                     <ActionButton

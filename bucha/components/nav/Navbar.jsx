@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import NavbarMobile from './nav-mobile/NavbarMobile';
 import NavbarDesktop from './nav-desktop/NavbarDesktop';
+import ShippingNotice from '@/components/shipping/ShippingNotice';
 
 export default function Navbar() {
     const [screenWidth, setScreenWidth] = useState(1920);
@@ -18,5 +19,10 @@ export default function Navbar() {
         };
     }, []);
 
-    return <>{screenWidth > 900 ? <NavbarDesktop /> : <NavbarMobile />}</>;
+    return (
+        <>
+            {screenWidth > 900 ? <NavbarDesktop /> : <NavbarMobile />}
+            <ShippingNotice />
+        </>
+    );
 }
