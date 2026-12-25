@@ -25,7 +25,7 @@ export default {
     footer: {
         shop: 'Prodavnica',
         allSets: 'Svi setovi',
-        allFlavors: 'Svi ukusi',
+        allProducts: 'Svi proizvodi',
         extraPages: 'Dodatne stranice',
         about: 'O nama',
         privacy: 'Politika privatnosti',
@@ -84,6 +84,10 @@ export default {
         productPrice: 'Cena proizvoda',
         addToCart: 'Dodaj proizvod u korpu',
         mainProductImage: 'Glavna slika proizvoda',
+        confirmed: 'Potvrđeno',
+        decreaseQuantity: 'Smanji količinu',
+        increaseQuantity: 'Povećaj količinu',
+        quantity: 'Količina',
     },
     products: {
         addToCart: 'Dodaj u korpu',
@@ -110,7 +114,6 @@ export default {
             heading: 'Kombuha (Kombucha) čajna gljiva prodaja',
             images: {
                 starterSetAlt: 'Set za pripremu kombuhe',
-                drinksAlt: 'Flaše kombuhe sa ukusima',
                 socialAlts: {
                     img1: 'Kombuha iskustvo sa društvenih mreža 1',
                     img2: 'Kombuha iskustvo sa društvenih mreža 2',
@@ -129,11 +132,6 @@ export default {
                 text: 'Nabavite sve što vam je potrebno za pravljenje kombuhe kod kuće! Naša ponuda uključuje kombuha čajne gljive, starter setove, recepte i savete za fermentaciju',
                 button: 'Pogledajte setove',
             },
-            drinksCard: {
-                title: 'Nazdravite sa nama 🤩',
-                text: 'Isprobajte naše ukuse. Pa nam javite koji je vaš omiljeni.',
-                button: 'Istražite ukuse',
-            },
             socialCard: {
                 title: 'Podelite sa nama Vaše iskustvo 🥳',
                 text: 'Podelite sa nama vaše iskustvo u pravljenju i uživanju u kombuhi! Pišite nam o vašim omiljenim receptima, izazovima tokom fermentacije, ili savetima za postizanje savršenog ukusa. Vaše priče i saveti pomažu zajednici ljubitelja kombuhe da raste i inspirišu nove članove.',
@@ -143,7 +141,7 @@ export default {
         shop: {
             title: 'Prodaja Kombuhe Čajne Gljive Srbija',
             description:
-                'Online prodaja organske kombuhe i SCOBY čajne gljive po najpovoljnijim cenama. Širok izbor probiotskih napitaka sa prirodnim ukusima. Brza isporuka u celoj Srbiji',
+                'Online prodaja SCOBY čajne gljive i opreme za pravljenje kombuhe kod kuće. Brza isporuka u celoj Srbiji',
             heading: 'Prodaja',
         },
         flavors: {
@@ -177,12 +175,14 @@ export default {
             country: 'Država',
         },
         summary: {
-            subtotal: 'Ukupno',
+            subtotal: 'Proizvodi',
             shipping: 'Poštarina',
             total: 'Ukupno',
             shippingFallback: 'Standardna kurirska taksa',
+            shippingFree: 'Besplatna',
         },
         orderButton: 'Poruči',
+        orderButtonSending: 'Šaljemo porudžbinu…',
         validation: {
             invalidEmail: 'Email nije ispravan. Pokušajte ponovo.',
             invalidPhone: 'Telefon nije ispravan. Pokušajte ponovo.',
@@ -216,10 +216,11 @@ export default {
         summaryHeading: 'Pregled porudžbine:',
         deliveryWindow: 'Isporuku očekujte između {from} i {to}',
         summary: {
-            subtotal: 'Ukupno',
+            subtotal: 'Proizvodi',
             shipping: 'Poštarina',
             total: 'Ukupno',
             shippingFallback: 'Standardna kurirska taksa',
+            shippingFree: 'Besplatna',
         },
         statuses: {
             processing: 'U obradi',

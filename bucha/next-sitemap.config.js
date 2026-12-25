@@ -15,5 +15,12 @@ module.exports = {
     generateIndexSitemap: false,
     outDir: 'public',
     alternateRefs: [...alternateRefs, { href: siteUrl, hreflang: 'x-default' }],
-    exclude: ['/hvala/*', '/porucivanje', ...localizedExcludes],
+    exclude: [
+        '/hvala/*',
+        '/porucivanje',
+        // Redirected in next.config.js.
+        '/kombuha',
+        '/proizvodi/kombuha-05l-hibiskus',
+        ...localizedExcludes,
+    ],
 };

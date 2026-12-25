@@ -25,7 +25,7 @@ export default {
     footer: {
         shop: 'Shop',
         allSets: 'All sets',
-        allFlavors: 'All flavors',
+        allProducts: 'All products',
         extraPages: 'Additional pages',
         about: 'About us',
         privacy: 'Privacy policy',
@@ -84,6 +84,10 @@ export default {
         productPrice: 'Product price',
         addToCart: 'Add product to cart',
         mainProductImage: 'Main product image',
+        confirmed: 'Confirmed',
+        decreaseQuantity: 'Decrease quantity',
+        increaseQuantity: 'Increase quantity',
+        quantity: 'Quantity',
     },
     products: {
         addToCart: 'Add to cart',
@@ -110,7 +114,6 @@ export default {
             heading: 'Kombucha SCOBY and home brewing shop',
             images: {
                 starterSetAlt: 'Kombucha starter set',
-                drinksAlt: 'Bottles of flavored kombucha',
                 socialAlts: {
                     img1: 'Kombucha social photo 1',
                     img2: 'Kombucha social photo 2',
@@ -129,11 +132,6 @@ export default {
                 text: 'Get everything you need to brew kombucha at home. Our offer includes SCOBY cultures, starter sets, recipes and practical fermentation guidance.',
                 button: 'View starter sets',
             },
-            drinksCard: {
-                title: 'Raise a glass with us 🤩',
-                text: 'Try our flavors and tell us which one becomes your favorite.',
-                button: 'Explore flavors',
-            },
             socialCard: {
                 title: 'Share your experience with us 🥳',
                 text: 'Tell us about your kombucha brewing and tasting experience. Your recipes, fermentation wins and lessons help grow the community and inspire new brewers.',
@@ -143,7 +141,7 @@ export default {
         shop: {
             title: 'Kombucha SCOBY Shop Serbia',
             description:
-                'Online shop for organic kombucha, SCOBY cultures and fermentation essentials. Fast shipping across Serbia.',
+                'Online shop for SCOBY cultures and everything you need to brew kombucha at home. Fast shipping across Serbia.',
             heading: 'Shop',
         },
         flavors: {
@@ -175,12 +173,14 @@ export default {
             country: 'Country',
         },
         summary: {
-            subtotal: 'Subtotal',
+            subtotal: 'Products',
             shipping: 'Shipping',
             total: 'Total',
             shippingFallback: 'Standard courier fee',
+            shippingFree: 'Free',
         },
         orderButton: 'Place order',
+        orderButtonSending: 'Sending your order…',
         validation: {
             invalidEmail: 'The email address is not valid. Please try again.',
             invalidPhone: 'The phone number is not valid. Please try again.',
@@ -214,10 +214,11 @@ export default {
         summaryHeading: 'Order summary:',
         deliveryWindow: 'Expected delivery between {from} and {to}',
         summary: {
-            subtotal: 'Subtotal',
+            subtotal: 'Products',
             shipping: 'Shipping',
             total: 'Total',
             shippingFallback: 'Standard courier fee',
+            shippingFree: 'Free',
         },
         statuses: {
             processing: 'Processing',

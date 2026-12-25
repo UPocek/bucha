@@ -14,6 +14,7 @@ import {
 import { useState } from 'react';
 import { mainCurrency } from '@/pages/_app';
 import LinkButton from '@/components/buttons/LinkButton';
+import QuantityPicker from '@/components/buttons/QuantityPicker';
 import { getProductFallbackName, getProductImagePath, getProductRoutePath } from '@/lib/catalog';
 import LocaleSwitcher from '@/components/i18n/LocaleSwitcher';
 
@@ -102,42 +103,14 @@ export default function NavbarDesktop() {
                                                                 {productName}
                                                             </Link>
                                                             <div className="flex items-center justify-between gap-2">
-                                                                <div className="flex w-25 items-center justify-between rounded-(--BorderRadius) border border-(--Primary) text-[1rem]">
-                                                                    <button
-                                                                        className="w-7.5 cursor-pointer rounded-(--BorderRadius) border-0 bg-(--BG) text-[22px] leading-[1.3] transition-colors duration-250 hover:bg-(--BGHover)"
-                                                                        disabled={item.quantity == 1}
-                                                                        onClick={() =>
-                                                                            updateQuantity(
-                                                                                item.productId,
-                                                                                item.quantity - 1,
-                                                                            )
-                                                                        }>
-                                                                        -
-                                                                    </button>
-                                                                    <input
-                                                                        className="w-[2em] border-0 text-center text-[16px] outline-none"
-                                                                        type="text"
-                                                                        value={item.quantity}
-                                                                        onChange={(e) =>
-                                                                            updateQuantity(
-                                                                                item.productId,
-                                                                                +e.target.value,
-                                                                            )
-                                                                        }
-                                                                    />
-                                                                    <button
-                                                                        className="w-7.5 cursor-pointer rounded-(--BorderRadius) border-0 bg-(--BG) pb-0.5 text-[22px] leading-[1.3] transition-colors duration-250 hover:bg-(--BGHover)"
-                                                                        disabled={item.quantity >= 10}
-                                                                        onClick={() =>
-                                                                            updateQuantity(
-                                                                                item.productId,
-                                                                                item.quantity + 1,
-                                                                            )
-                                                                        }>
-                                                                        +
-                                                                    </button>
-                                                                </div>
-                                                                <p className="pr-1 text-[14px] leading-none font-bold">{`${item.price}${mainCurrency.toLowerCase()}`}</p>
+                                                                <QuantityPicker
+                                                                    size="sm"
+                                                                    quantity={item.quantity}
+                                                                    onChange={(quantity) =>
+                                                                        updateQuantity(item.productId, quantity)
+                                                                    }
+                                                                />
+                                                                <p className="pr-1 text-[14px] leading-none font-bold">{`${item.price * item.quantity}${mainCurrency.toLowerCase()}`}</p>
                                                             </div>
                                                         </div>
                                                         <div>

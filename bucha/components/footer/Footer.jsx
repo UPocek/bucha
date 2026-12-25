@@ -43,7 +43,7 @@ export default function Footer() {
                                 <Link href="/setovi">{t('allSets')}</Link>
                             </li>
                             <li>
-                                <Link href="/kombuha">{t('allFlavors')}</Link>
+                                <Link href="/prodaja">{t('allProducts')}</Link>
                             </li>
                         </ul>
                     </div>

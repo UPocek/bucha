@@ -23,7 +23,7 @@ export default function Shop() {
     const locale = router.locale || defaultLocale;
     const t = useTranslations('storefront.shop');
     const productTranslations = useTranslations('products.names');
-    const products = ['scoby', 'hibiscus', 'cottonCover', 'thermometer'].map((productId) => ({
+    const products = ['scoby', 'cottonCover', 'thermometer'].map((productId) => ({
         productId,
         ...getProduct(productId),
     }));

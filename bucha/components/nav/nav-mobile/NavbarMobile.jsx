@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/sheet';
 import { mainCurrency } from '@/pages/_app';
 import LinkButton from '@/components/buttons/LinkButton';
+import QuantityPicker from '@/components/buttons/QuantityPicker';
 import { getProductFallbackName, getProductImagePath, getProductRoutePath } from '@/lib/catalog';
 import LocaleSwitcher from '@/components/i18n/LocaleSwitcher';
 
@@ -63,7 +64,7 @@ export default function NavbarMobile() {
                                 </div>
                             </button>
                         </SheetTrigger>
-                        <SheetContent>
+                        <SheetContent className="w-[90%] overflow-y-auto">
                             <SheetHeader>
                                 <SheetTitle className="m-0 mb-2 text-2xl">{t('cart.title')}</SheetTitle>
                                 <SheetDescription>
@@ -87,62 +88,34 @@ export default function NavbarMobile() {
                                                     return (
                                                         <>
                                                             <Image
-                                                                className="aspect-square rounded-(--BorderRadius)"
+                                                                className="aspect-square h-20 w-20 shrink-0 rounded-(--BorderRadius)"
                                                                 src={getProductImagePath(item.productId)}
                                                                 width={96}
                                                                 height={96}
                                                                 alt={`${productName} ${t('cart.itemInCart')}`}
                                                             />
-                                                            <div className="flex flex-col justify-between">
+                                                            <div className="flex min-w-0 grow flex-col justify-between gap-2">
                                                                 <Link
                                                                     className="text-[16px] leading-[1.2] font-semibold tracking-[-0.025em] transition-colors duration-250 hover:text-(--MainAccentColor)"
                                                                     href={getProductRoutePath(item.productId)}>
                                                                     {productName}
                                                                 </Link>
                                                                 <div className="flex items-center justify-between gap-2">
-                                                                    <div className="flex w-20 items-center justify-between rounded-(--BorderRadius) border border-(--Primary) text-[1rem]">
-                                                                        <button
-                                                                            className="w-6.25 cursor-pointer rounded-(--BorderRadius) border-0 bg-(--BG) text-[22px] leading-[1.3] transition-colors duration-250 hover:bg-(--BGHover)"
-                                                                            disabled={item.quantity == 1}
-                                                                            onClick={() =>
-                                                                                updateQuantity(
-                                                                                    item.productId,
-                                                                                    item.quantity - 1,
-                                                                                )
-                                                                            }>
-                                                                            -
-                                                                        </button>
-                                                                        <input
-                                                                            className="w-[2em] border-0 text-center text-[16px] outline-none"
-                                                                            type="text"
-                                                                            value={item.quantity}
-                                                                            onChange={(e) =>
-                                                                                updateQuantity(
-                                                                                    item.productId,
-                                                                                    +e.target.value,
-                                                                                )
-                                                                            }
-                                                                        />
-                                                                        <button
-                                                                            className="w-6.25 cursor-pointer rounded-(--BorderRadius) border-0 bg-(--BG) pb-0.5 text-[22px] leading-[1.3] transition-colors duration-250 hover:bg-(--BGHover)"
-                                                                            disabled={item.quantity >= 10}
-                                                                            onClick={() =>
-                                                                                updateQuantity(
-                                                                                    item.productId,
-                                                                                    item.quantity + 1,
-                                                                                )
-                                                                            }>
-                                                                            +
-                                                                        </button>
-                                                                    </div>
-                                                                    <p className="pr-1 text-[14px] leading-none font-bold">{`${item.price}${mainCurrency.toLowerCase()}`}</p>
+                                                                    <QuantityPicker
+                                                                        size="sm"
+                                                                        quantity={item.quantity}
+                                                                        onChange={(quantity) =>
+                                                                            updateQuantity(item.productId, quantity)
+                                                                        }
+                                                                    />
+                                                                    <p className="pr-1 text-[14px] leading-none font-bold">{`${item.price * item.quantity}${mainCurrency.toLowerCase()}`}</p>
                                                                 </div>
                                                             </div>
                                                             <button
-                                                                className="flex cursor-pointer align-top"
+                                                                className="flex shrink-0 cursor-pointer self-start p-1"
                                                                 onClick={() => removeFromCart(item.productId)}>
                                                                 <Image
-                                                                    className="opacity-40"
+                                                                    className="aspect-square opacity-40"
                                                                     src={'/images/close.png'}
                                                                     width={12}
                                                                     height={12}

@@ -347,7 +347,7 @@ export const legalPages = {
                     { type: 'strong', text: 'Šta sajtu treba da bi radio' },
                     {
                         type: 'paragraph',
-                        text: 'Sadržaj korpe i vaš izbor o kolačićima čuvaju se samo u vašem pregledaču.',
+                        text: 'Sadržaj korpe i vaš izbor o kolačićima čuvaju se samo u vašem pregledaču. Isto važi i za podatke iz nezavršene porudžbine, koji se brišu kad zatvorite karticu.',
                     },
                     { type: 'strong', text: 'Koliko dugo čuvamo podatke' },
                     {
@@ -399,7 +399,7 @@ export const legalPages = {
                     { type: 'strong', text: 'What the website needs to work' },
                     {
                         type: 'paragraph',
-                        text: 'The contents of your cart and your cookie choice are kept only in your browser.',
+                        text: 'The contents of your cart and your cookie choice are kept only in your browser. So are the details of an unfinished order, which are deleted when you close the tab.',
                     },
                     { type: 'strong', text: 'How long we keep the data' },
                     {
@@ -451,7 +451,7 @@ export const legalPages = {
                     { type: 'strong', text: 'Что нужно сайту для работы' },
                     {
                         type: 'paragraph',
-                        text: 'Содержимое корзины и ваш выбор о файлах cookie хранятся только в вашем браузере.',
+                        text: 'Содержимое корзины и ваш выбор о файлах cookie хранятся только в вашем браузере. Там же хранятся данные незавершенного заказа, которые удаляются, когда вы закрываете вкладку.',
                     },
                     { type: 'strong', text: 'Как долго мы храним данные' },
                     {
