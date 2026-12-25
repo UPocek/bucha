@@ -53,7 +53,7 @@ export default {
         },
     },
     shippingPause: {
-        notice: 'Pakete ponovo šaljemo od 4. januara. Poručiti možete i pre toga.',
+        notice: 'Pakete ponovo šaljemo od 4. januara. Srećni praznici!',
         order: 'Vašu porudžbinu šaljemo od 4. januara.',
     },
     cookieNotice: {

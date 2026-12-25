@@ -71,7 +71,7 @@ export default function Home() {
                             bgColor={'#036141'}
                             lightBgColor={'#bbf2d1'}
                             order={2}
-                            imgUrl={'/images/kombuha_set.png'}
+                            imgUrl={'/images/kombuha-set.webp'}
                             imgAlt={t('images.starterSetAlt')}
                         />
                         <GridCard

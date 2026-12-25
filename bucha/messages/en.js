@@ -53,7 +53,7 @@ export default {
         },
     },
     shippingPause: {
-        notice: 'We start sending orders again on 4 January. You can still order before then.',
+        notice: 'We start sending orders again on 4 January. Happy holidays!',
         order: 'We will send your order from 4 January.',
     },
     cookieNotice: {
