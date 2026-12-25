@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vinegar-smell
+expected_outcome: |
+  A draft article in Serbian, English and Russian is added to the site and passes the checker. It answers in the first section that a vinegar smell is normal and says when it is not. Nothing is committed or published.
