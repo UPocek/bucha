@@ -10,6 +10,12 @@ bucha.rs is a Serbian kombucha shop: a Next.js storefront in `bucha/` and an AWS
 - **Pushing to `master` deploys bucha.rs** through Vercel. Work on a branch.
 - **`sam deploy` updates the production stack** (`buchars`, `eu-central-1`; see `cloud/samconfig.toml`). Ask before running it.
 
+## Think it through together first
+
+For the ideas below, discuss the approach with the user and agree on it before building anything (no skills, scripts, pages or batches of posts). Remove an idea from this list once it is agreed and built.
+
+- **Post ideas from saved Instagram posts.** The user saves posts and reels on Instagram as inspiration. The idea: go through the saved ones, work out the pattern behind each (hook, structure, format, pacing), and suggest bucha posts that use the same pattern. Borrow the pattern, never the other account's text, pictures or footage. Everything still follows `.claude/bucha-guide.md` and the `social-posts` skill.
+
 ## Commands
 
 Website (run in `bucha/`):
@@ -52,6 +58,8 @@ Pages are thin wrappers that hand this content to a shared component such as `Lo
 **Writing.** Any text bucha publishes (articles, captions, product text) follows `.claude/bucha-guide.md`: tone, vocabulary in three languages, and which health claims are not allowed.
 
 **Cart.** `context/CartContext.js` keeps it in `localStorage`. `normalizeCartItem` in `lib/catalog.js` also handles older saved carts that identify products by name.
+
+**Delivery cost.** `lib/shipping.js` holds the courier price and the free delivery limit, used by the order and thank-you pages. A price of `0` means "not known": customers see "Standardna kurirska taksa" instead of an amount.
 
 ### Adding an article
 

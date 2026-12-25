@@ -143,7 +143,7 @@ export default function Footer() {
                             </div>
                         </div>
                         <div>
-                            <ul className="m-0 flex list-none items-center gap-6 p-0 [&_a]:cursor-pointer">
+                            <ul className="m-0 flex list-none flex-wrap items-center gap-6 p-0 [&_a]:cursor-pointer">
                                 <li>
                                     <a href="https://twitter.com/rs_bucha" target="_blank">
                                         <Image src={'/images/x.png'} width={24} height={24} alt="bucha.rs x icon" />

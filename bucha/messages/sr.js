@@ -75,6 +75,10 @@ export default {
         productPrice: 'Cena proizvoda',
         addToCart: 'Dodaj proizvod u korpu',
         mainProductImage: 'Glavna slika proizvoda',
+        confirmed: 'Potvrđeno',
+        decreaseQuantity: 'Smanji količinu',
+        increaseQuantity: 'Povećaj količinu',
+        quantity: 'Količina',
     },
     products: {
         addToCart: 'Dodaj u korpu',
@@ -168,12 +172,14 @@ export default {
             country: 'Država',
         },
         summary: {
-            subtotal: 'Ukupno',
+            subtotal: 'Proizvodi',
             shipping: 'Poštarina',
             total: 'Ukupno',
             shippingFallback: 'Standardna kurirska taksa',
+            shippingFree: 'Besplatna',
         },
         orderButton: 'Poruči',
+        orderButtonSending: 'Šaljemo porudžbinu…',
         validation: {
             invalidEmail: 'Email nije ispravan. Pokušajte ponovo.',
             invalidPhone: 'Telefon nije ispravan. Pokušajte ponovo.',
@@ -207,10 +213,11 @@ export default {
         summaryHeading: 'Pregled porudžbine:',
         deliveryWindow: 'Isporuku očekujte između {from} i {to}',
         summary: {
-            subtotal: 'Ukupno',
+            subtotal: 'Proizvodi',
             shipping: 'Poštarina',
             total: 'Ukupno',
             shippingFallback: 'Standardna kurirska taksa',
+            shippingFree: 'Besplatna',
         },
         statuses: {
             processing: 'U obradi',

@@ -75,6 +75,10 @@ export default {
         productPrice: 'Цена продукта',
         addToCart: 'Добавить товар в корзину',
         mainProductImage: 'Основное изображение товара',
+        confirmed: 'Подтверждено',
+        decreaseQuantity: 'Уменьшить количество',
+        increaseQuantity: 'Увеличить количество',
+        quantity: 'Количество',
     },
     products: {
         addToCart: 'Добавить в корзину',
@@ -167,12 +171,14 @@ export default {
             country: 'Страна',
         },
         summary: {
-            subtotal: 'Промежуточный итог',
+            subtotal: 'Товары',
             shipping: 'Доставка',
             total: 'Итого',
             shippingFallback: 'Стандартный тариф курьера',
+            shippingFree: 'Бесплатно',
         },
         orderButton: 'Оформить заказ',
+        orderButtonSending: 'Отправляем заказ…',
         validation: {
             invalidEmail: 'Некорректный email. Попробуйте еще раз.',
             invalidPhone: 'Некорректный телефон. Попробуйте еще раз.',
@@ -206,10 +212,11 @@ export default {
         summaryHeading: 'Сводка заказа:',
         deliveryWindow: 'Ожидаемая доставка между {from} и {to}',
         summary: {
-            subtotal: 'Промежуточный итог',
+            subtotal: 'Товары',
             shipping: 'Доставка',
             total: 'Итого',
             shippingFallback: 'Стандартный тариф курьера',
+            shippingFree: 'Бесплатно',
         },
         statuses: {
             processing: 'В обработке',

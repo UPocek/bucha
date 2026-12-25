@@ -3,11 +3,12 @@ import NavWrapper from '@/components/nav/Navbar';
 import SeoHead from '@/components/seo/SeoHead';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
-import { baseUrl, mainCurrency, shippingPrice } from '../_app';
+import { baseUrl, mainCurrency } from '../_app';
 import { toast } from 'sonner';
 import { getCountryFromCode } from '@/helper/helper';
 import Image from 'next/image';
 import { getProductImagePath, normalizeCartItem } from '@/lib/catalog';
+import { getShipping, getShippingLabel } from '@/lib/shipping';
 import { useTranslations } from 'next-intl';
 import { getMessages } from '@/lib/messages';
 
@@ -55,8 +56,8 @@ export default function ThankYou() {
         [order, productTranslations],
     );
     const subtotal = normalizedProducts.reduce((total, item) => total + item.price * item.quantity, 0);
-    const shippingLabel =
-        shippingPrice !== 0 ? `${shippingPrice}${mainCurrency.toLowerCase()}` : t('summary.shippingFallback');
+    const shipping = getShipping(subtotal);
+    const shippingLabel = getShippingLabel(shipping, t);
     const dateFormatter = useMemo(() => new Intl.DateTimeFormat(locale), [locale]);
     const deliveryRange = useMemo(() => {
         if (!orderCreatedDate) {
@@ -191,7 +192,7 @@ export default function ThankYou() {
                                 </div>
                                 <div className="flex items-center justify-between">
                                     <p className="text-[20px] font-bold">{t('summary.total')}</p>
-                                    <p className="text-[20px] font-bold">{`${subtotal + shippingPrice} ${mainCurrency}`}</p>
+                                    <p className="text-[20px] font-bold">{`${subtotal + shipping.price} ${mainCurrency}`}</p>
                                 </div>
                             </div>
                         </div>

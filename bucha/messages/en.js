@@ -75,6 +75,10 @@ export default {
         productPrice: 'Product price',
         addToCart: 'Add product to cart',
         mainProductImage: 'Main product image',
+        confirmed: 'Confirmed',
+        decreaseQuantity: 'Decrease quantity',
+        increaseQuantity: 'Increase quantity',
+        quantity: 'Quantity',
     },
     products: {
         addToCart: 'Add to cart',
@@ -166,12 +170,14 @@ export default {
             country: 'Country',
         },
         summary: {
-            subtotal: 'Subtotal',
+            subtotal: 'Products',
             shipping: 'Shipping',
             total: 'Total',
             shippingFallback: 'Standard courier fee',
+            shippingFree: 'Free',
         },
         orderButton: 'Place order',
+        orderButtonSending: 'Sending your order…',
         validation: {
             invalidEmail: 'The email address is not valid. Please try again.',
             invalidPhone: 'The phone number is not valid. Please try again.',
@@ -205,10 +211,11 @@ export default {
         summaryHeading: 'Order summary:',
         deliveryWindow: 'Expected delivery between {from} and {to}',
         summary: {
-            subtotal: 'Subtotal',
+            subtotal: 'Products',
             shipping: 'Shipping',
             total: 'Total',
             shippingFallback: 'Standard courier fee',
+            shippingFree: 'Free',
         },
         statuses: {
             processing: 'Processing',

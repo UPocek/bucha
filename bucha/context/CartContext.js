@@ -29,6 +29,7 @@ const getStoredCartItems = () => {
 export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([]);
     const [change, setChange] = useState(false);
+    const [isCartLoaded, setIsCartLoaded] = useState(false);
     const cartHydratedRef = useRef(false);
 
     // Hydrate cart from local storage only after mount to avoid SSR/client mismatch.
@@ -42,6 +43,7 @@ export const CartProvider = ({ children }) => {
 
             cartHydratedRef.current = true;
             setCartItems(getStoredCartItems());
+            setIsCartLoaded(true);
         });
 
         return () => {
@@ -100,6 +102,7 @@ export const CartProvider = ({ children }) => {
             value={{
                 cartItems,
                 cartItemCount,
+                isCartLoaded,
                 change,
                 setChange,
                 addToCart,

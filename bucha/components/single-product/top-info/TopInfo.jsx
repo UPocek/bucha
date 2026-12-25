@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useCart } from '@/context/CartContext';
 import ActionButton from '@/components/buttons/ActionButton';
+import QuantityPicker from '@/components/buttons/QuantityPicker';
 import { mainCurrency } from '@/pages/_app';
 import Variant from '../variant/Variant';
 
@@ -76,26 +77,7 @@ export default function TopInfo({ selectedVariant, setSelectedVariant, shortDesc
             )}
 
             <div className="mt-8 flex gap-8 max-[769px]:gap-4">
-                <div className="flex w-37.5 items-center justify-between rounded-(--BorderRadius) border border-(--Primary) text-[1rem]">
-                    <button
-                        className="w-12.5 cursor-pointer rounded-(--BorderRadius) border-0 bg-(--BG) text-[35px] transition-colors duration-250 hover:bg-(--BGHover)"
-                        disabled={quantity == 1}
-                        onClick={() => setQuantity((prev) => prev - 1)}>
-                        -
-                    </button>
-                    <input
-                        className="w-[2em] border-0 text-center text-[18px] outline-none"
-                        type="text"
-                        value={quantity}
-                        onChange={(e) => setQuantity(e.target.value)}
-                    />
-                    <button
-                        className="w-12.5 cursor-pointer rounded-(--BorderRadius) border-0 bg-(--BG) text-[35px] transition-colors duration-250 hover:bg-(--BGHover)"
-                        disabled={quantity >= 10}
-                        onClick={() => setQuantity((prev) => prev + 1)}>
-                        +
-                    </button>
-                </div>
+                <QuantityPicker quantity={quantity} onChange={setQuantity} />
                 <ActionButton
                     buttonText={t('addToCartUppercase')}
                     action={() => {
